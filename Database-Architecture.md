@@ -6,10 +6,10 @@
 * User
 
 # Associations
-| Model      | Attributes                                                    | Relationships                              |  
-|:-----------|---------------------------------------------------------------|--------------------------------------------|
-| **Item**   | title, body, link (external), color                           | **belongs_to**: Column                     |
-| **Column** | title, contents: _[{ item_id: position }, ...]_               | **has_many**: Items, **belongs_to**: Board |
-| **Board**  | title, link (self), contents: _[{ column_id: position }, ...]_| **has_many**: Columns, **has_many**: Users |
-| **User**   | email, password, projects: _Board[]_                          | **has_many**: Boards                       |
+| Model      | Attributes                                                         | Relationships                              |  
+|:-----------|--------------------------------------------------------------------|--------------------------------------------|
+| **Item**   | title, body, link (external), color                                | **belongs_to**: Column                     |
+| **Column** | title, contents: _[{ item_id: :position }, ...]_                   | **has_many**: Items, **belongs_to**: Board |
+| **Board**  | title, link (self), contents: _[{ column_id: :position }, ...]_    | **has_many**: Columns, **has_many**: Users |
+| **User**   | email, password, projects: [{board_id: :id, admin: :boolean }, ...]| **has_many**: Boards                       |
 
